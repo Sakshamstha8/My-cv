@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA CV Explorer - Saksham</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#87ceeb;
+}
+
+/* WORLD */
+.world{
+    width:3000px;
+    height:3000px;
+    background:linear-gradient(#4caf50,#3a9e45);
+    position:relative;
+}
+
+.camera{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+}
+
+/* ROADS */
+.road-h{
+    position:absolute;
+    width:3000px;
+    height:220px;
+    background:#2f2f2f;
+    box-shadow:inset 0 0 10px rgba(0,0,0,0.6);
+}
+
+.road-v{
+    position:absolute;
+    width:220px;
+    height:3000px;
+    background:#2f2f2f;
+    box-shadow:inset 0 0 10px rgba(0,0,0,0.6);
+}
+
+/* ROAD LINES */
+.line{
+    position:absolute;
+    width:80px;
+    height:10px;
+    background:white;
+    left:50%;
+    transform:translateX(-50%);
+    opacity:0.7;
+}
+
+/* PLAYER CAR */
+.player{
+    position:absolute;
+    width:90px;
+    height:150px;
+    z-index:1000;
+    transition:transform 0.1s linear;
+}
+
+.player img{
+    width:100%;
+    filter:drop-shadow(0 15px 15px rgba(0,0,0,0.5));
+}
+
+/* BUILDINGS */
+.building{
+    position:absolute;
+    width:280px;
+    height:220px;
+    background:white;
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.35);
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.building:hover{ transform:scale(1.05); }
+
+.about{background:#ffeaa7;}
+.skills{background:#74b9ff;}
+.edu{background:#55efc4;}
+.projects{background:#fd79a8;}
+.contact{background:#fab1a0;}
+
+/* UI */
+.ui{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:rgba(0,0,0,0.7);
+    color:white;
+    padding:15px;
+    border-radius:12px;
+    z-index:2000;
+}
+
+.profile{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid white;
+    z-index:2000;
+}
+
+.profile img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* MINIMAP */
+.minimap{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:200px;
+    height:200px;
+    background:rgba(0,0,0,0.75);
+    border:2px solid white;
+    border-radius:12px;
+    color:white;
+    padding:10px;
+    font-size:12px;
+}
+
+/* POPUP */
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    width:420px;
+    padding:25px;
+    border-radius:15px;
+    display:none;
+    z-index:3000;
+}
+
+.popup button{
+    margin-top:15px;
+    padding:10px 18px;
+    background:black;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* NPCS */
+.npc{
+    position:absolute;
+    width:50px;
+    height:50px;
+    background:#fff;
+    border-radius:50%;
+    animation:walk 5s infinite alternate ease-in-out;
+}
+
+@keyframes walk{
+    0%{transform:translate(0,0)}
+    100%{transform:translate(120px,80px)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="ui">
+<h2>GTA CV Explorer</h2>
+<p>WASD / Arrow Keys</p>
+<p>Explore the city CV</p>
+</div>
+
+<div class="profile">
+<img src="https://sites.google.com/view/saksham-shrestha/home">
+</div>
+
+<div class="minimap">Mini Map</div>
+
+<div class="camera" id="camera">
+<div class="world" id="world">
+
+<div class="road-h" style="top:500px"></div>
+<div class="road-v" style="left:800px"></div>
+
+<div class="player" id="player">
+<img src="https://cdn-icons-png.flaticon.com/512/744/744465.png">
+</div>
+
+<div class="building about" style="top:200px; left:1000px" onclick="openPopup('About','Ultra realistic GTA CV project')">
+<h3>🏠 AboutI am a passionate developer from Nepal,<br> focused on web development and interactive game-style projects. I enjoy building creative applications that combine design and functionality, especially. 
+
+<div class="building skills" style="top:900px; left:1400px" onclick="openPopup('Skills','HTML CSS JS Game Dev Advanced UI')">
+<h3>💻 Skills<br>html<br>css<br>js<br>py</h3>
+</div>
+
+<div class="building edu" style="top:1500px; left:600px" onclick="openPopup('Education','CSIT Student Nepal')">
+<h3>🎓 Education<br>Now Bachelor in BSCsit 2nd sem</h3>
+</div>
+
+<div class="building projects" style="top:1800px; left:1700px" onclick="openPopup('Projects','Game CV, Web Apps, UI/UX, 3D Ideas')">
+<h3>🚀 Projects<br>school app
+    <br>biplove electric shop<br>We chat<br>connectsphere<br>student management<br>Digital wallet
+</h3>
+</div>
+
+<div class="building contact" style="top:600px; left:1000px" onclick="openPopup('Contact','saksham@gmail.com')">
+<h3>📞 Contact<br>9762304280<br>shresthasaksham712<br>@gmail.com</h3>
+</div>
+
+<div class="npc" style="top:400px; left:400px"></div>
+<div class="npc" style="top:1000px; left:1200px"></div>
+
+</div>
+</div>
+
+<div class="popup" id="popup">
+<h2 id="pt"></h2>
+<p id="pd"></p>
+<button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+
+const player=document.getElementById('player');
+const camera=document.getElementById('camera');
+
+let x=1000,y=1000;
+let speed=12;
+
+const keys={};
+
+document.addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+function move(){
+
+if(keys['w']||keys['arrowup'])y-=speed;
+if(keys['s']||keys['arrowdown'])y+=speed;
+if(keys['a']||keys['arrowleft'])x-=speed;
+if(keys['d']||keys['arrowright'])x+=speed;
+
+x=Math.max(0,Math.min(2900,x));
+y=Math.max(0,Math.min(2900,y));
+
+player.style.left=x+'px';
+player.style.top=y+'px';
+
+camera.scrollLeft=x-window.innerWidth/2;
+camera.scrollTop=y-window.innerHeight/2;
+
+requestAnimationFrame(move);
+}
+move();
+
+function openPopup(t,d){
+ document.getElementById('popup').style.display='block';
+ document.getElementById('pt').innerText=t;
+ document.getElementById('pd').innerText=d;
+}
+
+function closePopup(){
+ document.getElementById('popup').style.display='none';
+}
+
+</script>
+
+</body>
+</html>
